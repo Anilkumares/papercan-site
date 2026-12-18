@@ -270,3 +270,11 @@ main { padding: 0 var(--gap); display: flex; flex-direction: column; gap: var(--
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .slide { transition: none; }
 }
+
+/* Try in the browser */
+.trynow { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+.trynow h2 { margin-top: 20px; max-width: 640px; }
+.trynow p { margin-top: 16px; max-width: 520px; color: var(--muted, #6b6b6b); }
+.try-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: flex-end; max-width: 420px; }
+.try-actions small { flex-basis: 100%; text-align: right; color: var(--muted, #6b6b6b); font-size: 13px; }
+@media (max-width: 760px) { .trynow { grid-template-columns: 1fr; gap: 28px; } .try-actions { justify-content: flex-start; } .try-actions small { text-align: left; } }
