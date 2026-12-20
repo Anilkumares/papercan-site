@@ -2,49 +2,53 @@
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Feature slider: one card in front, the next ones peeking behind. Arrows, dots, swipe and the keyboard move it;
-  // it advances by itself every few seconds while on screen, and pauses on hover.
+  // Features: the list on the left, the chosen feature on the right. Advances by itself while on screen; pauses on hover.
   const root = document.querySelector(".slider");
   if (root) {
-    const slides = [...root.querySelectorAll(".slide")];
-    const dotsBox = root.querySelector(".dots");
-    const N = slides.length, MS = 6000, pad = (n) => String(n).padStart(2, "0");
-    const dots = slides.map((s, i) => {
-      s.querySelector(".n").textContent = pad(i + 1);
-      s.querySelector(".step em").textContent = " / " + pad(N);
-      s.setAttribute("aria-roledescription", "slide"); s.setAttribute("aria-label", `${i + 1} of ${N}`);
-      const d = document.createElement("button");
-      d.setAttribute("role", "tab"); d.setAttribute("aria-label", `Feature ${i + 1}`);
-      d.addEventListener("click", () => go(i));
-      dotsBox.appendChild(d); return d;
+    const src = [...root.querySelectorAll(".stack .slide")];
+    const list = root.querySelector(".flist"), title = root.querySelector(".ftitle"), media = root.querySelector(".fmedia");
+    const N = src.length, MS = 6000, pad = (n) => String(n).padStart(2, "0");
+    const items = src.map((s, i) => {
+      const h = s.querySelector("h3"), spans = h.querySelector("span");
+      const li = document.createElement("li"), b = document.createElement("button");
+      b.setAttribute("role", "tab");
+      b.innerHTML = '<span class="t"><em>' + pad(i + 1) + "</em><span></span></span><span class=\"d\"></span><div class=\"bar\"><i></i></div>";
+      b.querySelector(".t span:last-child").textContent = [...h.childNodes].map((n) => n.textContent.trim()).join(" ");
+      b.querySelector(".d").textContent = s.querySelector("p").textContent;
+      b.addEventListener("click", () => go(i));
+      li.appendChild(b); list.appendChild(li); return b;
     });
     let cur = -1, t0 = performance.now(), held = false, seen = false, heldAt = 0;
+    const msOf = () => +src[cur].dataset.ms || MS;
     function go(i) {
       i = (i + N) % N;
-      slides.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("out", k === cur && k !== i); s.inert = k !== i; });
-      dots.forEach((d, k) => d.setAttribute("aria-selected", k === i));
+      const s = src[i], h = s.querySelector("h3");
+      title.innerHTML = h.innerHTML;
+      media.replaceChildren();
+      const m = s.querySelector(".img > *").cloneNode(true);
+      m.removeAttribute("loading");
+      media.appendChild(m);
+      if (m.tagName === "VIDEO") { m.muted = true; if (!still) m.play().catch(() => {}); }
+      items.forEach((b, k) => b.setAttribute("aria-selected", k === i));
+      { const li = items[i].parentElement; if (li.offsetTop < list.scrollTop || li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTo({ top: li.offsetTop - 8, behavior: still ? "auto" : "smooth" }); }
       cur = i; t0 = performance.now();
-      slides.forEach((s, k) => { const v = s.querySelector("video"); if (!v) return; if (k === i && !still) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); });
     }
-    const msOf = () => +slides[cur].dataset.ms || MS;
-    root.querySelectorAll(".arrow").forEach((b) => b.addEventListener("click", () => go(cur + +b.dataset.dir)));
-    root.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); });
-    let sx = null;
-    root.addEventListener("pointerdown", (e) => { sx = e.clientX; });
-    root.addEventListener("pointerup", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) go(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
-    const stack = root.querySelector(".stack");
-    stack.addEventListener("pointerenter", () => { held = true; heldAt = performance.now(); });
-    stack.addEventListener("pointerleave", () => { held = false; t0 += performance.now() - heldAt; });
+    root.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowUp" || e.key === "ArrowLeft") go(cur - 1); });
+    for (const el of [root.querySelector(".fstage"), list]) {
+      el.addEventListener("pointerenter", () => { if (!held) { held = true; heldAt = performance.now(); } });
+      el.addEventListener("pointerleave", () => { if (held) { held = false; t0 += performance.now() - heldAt; } });
+    }
     go(0);
+    const barOf = (k) => items[cur].querySelector(".bar i").style.setProperty("--k", Math.min(1, Math.max(0, k)).toFixed(3));
     if (!still) {
       new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen) t0 = performance.now(); }, { threshold: 0.3 }).observe(root);
       (function tick(now) {
         const k = held || !seen ? (held ? (heldAt - t0) / msOf() : 0) : (now - t0) / msOf();
-        slides[cur].style.setProperty("--k", Math.min(1, Math.max(0, k)).toFixed(3));
+        barOf(k);
         if (seen && !held && k >= 1) go(cur + 1);
         requestAnimationFrame(tick);
       })(performance.now());
-    } else slides.forEach((s) => s.style.setProperty("--k", 1));
+    } else barOf(1);
   }
 
   // Film: the play button starts the trailer with controls
