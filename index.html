@@ -12,6 +12,7 @@
 <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="assets/site.css" />
 <script>document.documentElement.classList.add("js");</script>
+  <script>if (/\/index\.html$/.test(location.pathname)) history.replaceState(null, "", location.pathname.replace(/index\.html$/, "") + location.search + location.hash);</script>
 </head>
 <body>
 
