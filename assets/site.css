@@ -295,7 +295,7 @@ main { padding: 0 var(--gap); display: flex; flex-direction: column; gap: var(--
 @media (prefers-reduced-motion: reduce) { .try-window, .try-window:hover { transition: none; transform: none; } }
 
 /* features: list on the left, the chosen feature (heading and a big picture) on the right */
-.slider.feat { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); justify-content: stretch; align-items: start; gap: 40px 64px; padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px); }
+.slider.feat { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); justify-content: stretch; align-items: start; gap: 40px 64px; padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px); }
 .feat .slider-head p { margin-top: 18px; }
 .flist { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 4px; max-height: none; overflow: visible; scrollbar-width: none; }
 .flist::-webkit-scrollbar { display: none; }
@@ -333,13 +333,36 @@ main { padding: 0 var(--gap); display: flex; flex-direction: column; gap: var(--
 @media (max-width: 980px) { .fmedia { flex: none; aspect-ratio: 4 / 3; min-height: 0; } }
 .slider.feat .fstage { align-self: stretch; }
 @media (max-width: 980px) { .slider.feat .fstage { align-self: auto; } }
-/* features: heading and description run the full width on top, list and card sit below */
-.slider.feat { row-gap: 0; }
-.feat .slider-head { display: contents; }
-.feat .slider-head > .label, .feat .slider-head h2, .feat .slider-head > p { grid-column: 1 / -1; justify-self: start; }
-.feat .slider-head h2 { max-width: 1100px; font-size: clamp(40px, 5.6vw, 84px); }
-.feat .slider-head > p { max-width: 760px; }
-.feat .flist { grid-column: 1; grid-row: 4; margin-top: 48px; }
-.feat .fstage { grid-column: 2; grid-row: 4; align-self: stretch; margin-top: 48px; }
-.feat .fcta { grid-row: 5; margin-top: 44px; }
-@media (max-width: 980px) { .feat .flist, .feat .fstage, .feat .fcta { grid-column: 1; grid-row: auto; } }
+/* features: heading, description and list on the left; the card on the right is as tall as all of it */
+.feat .slider-head h2 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.08; }
+.feat .slider-head > p { font-size: 17px; }
+.feat .flist { margin-top: 32px; }
+.slider.feat .fstage { align-self: stretch; margin-top: 0; }
+.fstage { height: auto !important; }
+/* the right side is just the picture: no heading, no card behind it */
+.fstage { background: none; box-shadow: none; padding: 0; border-radius: 0; }
+.ftitle { display: none; }
+.fmedia { border-radius: 28px; box-shadow: 0 30px 70px rgba(10,4,40,.4), 0 0 0 1px rgba(255,255,255,.28); }
+/* the pictures are wide crops, so keep their shape and centre them beside the list */
+.fstage { justify-content: center; }
+.fmedia { flex: none; aspect-ratio: 512 / 270; min-height: 0; }
+/* the picture is exactly as tall as the left side */
+.fstage { justify-content: stretch; }
+.fmedia { flex: 1; aspect-ratio: auto; min-height: 320px; }
+.fmedia img.pos-grid, .fmedia img.pos-link { width: 100%; height: 100%; max-width: none; transform: none; object-position: 40% 30%; }
+@media (max-width: 980px) { .fmedia { flex: none; aspect-ratio: 4 / 3; min-height: 0; } }
+.fmore { margin: 14px 0 0 16px; display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; color: #fff; font: inherit; font-size: 15px; font-weight: 500; padding: 8px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); transition: background .2s; }
+.fmore:hover { background: rgba(255,255,255,.14); }
+.fmore svg { width: 16px; height: 16px; transition: transform .25s; }
+.fmore[aria-expanded="true"] svg { transform: rotate(180deg); }
+.flist li[hidden] { display: none; }
+/* the sharing clip is wide: keep its shape, rounded, centred beside the list */
+.fmedia:has(video) { background: none; box-shadow: none; display: flex; align-items: center; min-height: 0; }
+.fmedia video { height: auto; border-radius: 24px; box-shadow: 0 30px 70px rgba(10,4,40,.4), 0 0 0 1px rgba(255,255,255,.28); }
+.flist { overflow-y: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
+.flist::-webkit-scrollbar { display: none; }
+.flist { position: relative; }
+/* the picture fills the box without setting its height, so the box is always as tall as the left side */
+.fmedia { position: relative; }
+.fmedia img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform: none; object-fit: cover; object-position: center top; }
+.fmedia img.pos-grid, .fmedia img.pos-link { width: 100%; height: 100%; transform: none; }
