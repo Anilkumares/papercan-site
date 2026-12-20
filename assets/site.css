@@ -331,5 +331,15 @@ main { padding: 0 var(--gap); display: flex; flex-direction: column; gap: var(--
 .fstage { display: flex; flex-direction: column; }
 .fmedia { flex: 1; aspect-ratio: auto; min-height: 320px; }
 @media (max-width: 980px) { .fmedia { flex: none; aspect-ratio: 4 / 3; min-height: 0; } }
-.slider.feat .fstage { align-self: end; }
+.slider.feat .fstage { align-self: stretch; }
 @media (max-width: 980px) { .slider.feat .fstage { align-self: auto; } }
+/* features: heading and description run the full width on top, list and card sit below */
+.slider.feat { row-gap: 0; }
+.feat .slider-head { display: contents; }
+.feat .slider-head > .label, .feat .slider-head h2, .feat .slider-head > p { grid-column: 1 / -1; justify-self: start; }
+.feat .slider-head h2 { max-width: 1100px; font-size: clamp(40px, 5.6vw, 84px); }
+.feat .slider-head > p { max-width: 760px; }
+.feat .flist { grid-column: 1; grid-row: 4; margin-top: 48px; }
+.feat .fstage { grid-column: 2; grid-row: 4; align-self: stretch; margin-top: 48px; }
+.feat .fcta { grid-row: 5; margin-top: 44px; }
+@media (max-width: 980px) { .feat .flist, .feat .fstage, .feat .fcta { grid-column: 1; grid-row: auto; } }
