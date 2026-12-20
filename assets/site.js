@@ -24,7 +24,9 @@
       slides.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("out", k === cur && k !== i); s.inert = k !== i; });
       dots.forEach((d, k) => d.setAttribute("aria-selected", k === i));
       cur = i; t0 = performance.now();
+      slides.forEach((s, k) => { const v = s.querySelector("video"); if (!v) return; if (k === i && !still) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); });
     }
+    const msOf = () => +slides[cur].dataset.ms || MS;
     root.querySelectorAll(".arrow").forEach((b) => b.addEventListener("click", () => go(cur + +b.dataset.dir)));
     root.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); });
     let sx = null;
@@ -37,7 +39,7 @@
     if (!still) {
       new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen) t0 = performance.now(); }, { threshold: 0.3 }).observe(root);
       (function tick(now) {
-        const k = held || !seen ? (held ? (heldAt - t0) / MS : 0) : (now - t0) / MS;
+        const k = held || !seen ? (held ? (heldAt - t0) / msOf() : 0) : (now - t0) / msOf();
         slides[cur].style.setProperty("--k", Math.min(1, Math.max(0, k)).toFixed(3));
         if (seen && !held && k >= 1) go(cur + 1);
         requestAnimationFrame(tick);
