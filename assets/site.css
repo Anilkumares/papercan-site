@@ -297,22 +297,24 @@ main { padding: 0 var(--gap); display: flex; flex-direction: column; gap: var(--
 /* features: list on the left, the chosen feature (heading and a big picture) on the right */
 .slider.feat { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); justify-content: stretch; align-items: start; gap: 40px 64px; padding: clamp(48px, 6vw, 88px) clamp(20px, 5vw, 72px); }
 .feat .slider-head p { margin-top: 18px; }
-.flist { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 4px; max-height: 400px; overflow: auto; scrollbar-width: none; }
+.flist { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 4px; max-height: none; overflow: visible; scrollbar-width: none; }
 .flist::-webkit-scrollbar { display: none; }
 .flist li { margin: 0; }
 .flist button { width: 100%; text-align: left; display: block; border: 0; background: transparent; color: rgba(255,255,255,.62); border-radius: 18px; padding: 12px 16px; font: inherit; transition: background .25s, color .25s; }
 .flist button:hover { color: #fff; }
 .flist .t { display: flex; align-items: baseline; gap: 14px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
-.flist .t em { font-style: normal; font-size: 13px; opacity: .6; min-width: 22px; }
-.flist .d { display: none; margin: 8px 0 0 36px; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.76); }
+.flist .t { align-items: center; }
+.flist .ico { width: 22px; height: 22px; flex: none; padding: 7px; box-sizing: content-box; border-radius: 12px; background: rgba(255,255,255,.12); transition: background .25s, color .25s; }
+.flist button[aria-selected="true"] .ico { background: #fff; color: var(--violet); }
+.flist .d { display: none; margin: 8px 0 0 50px; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.76); }
 .flist button[aria-selected="true"] { background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
 .flist button[aria-selected="true"] .d { display: block; }
-.flist .bar { display: none; margin: 12px 0 0 36px; background: rgba(255,255,255,.2); }
+.flist .bar { display: none; margin: 12px 0 0 50px; background: rgba(255,255,255,.2); }
 .flist button[aria-selected="true"] .bar { display: block; }
 .fstage { background: linear-gradient(180deg, rgba(255,255,255,.97), rgba(241,236,255,.95)); border-radius: 36px; padding: clamp(20px, 2.6vw, 36px); box-shadow: var(--shadow), inset 0 0 0 1.5px rgba(255,255,255,.8); color: var(--ink); min-width: 0; }
 .ftitle { font-size: clamp(26px, 2.8vw, 40px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; margin: 4px 6px 20px; }
 .ftitle span { display: block; color: #8A8478; }
-.fmedia { border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--subtle); box-shadow: inset 0 0 0 1px rgba(28,26,23,.08); position: relative; }
+.fmedia { border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--subtle); box-shadow: inset 0 0 0 1px rgba(28,26,23,.08); position: relative; }
 .fmedia > * { animation: fin .45s ease both; }
 .fmedia img, .fmedia video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .fmedia img.pos-grid { width: 232%; height: auto; max-width: none; transform: translate(-21.5%, -13.5%); }
@@ -322,3 +324,12 @@ main { padding: 0 var(--gap); display: flex; flex-direction: column; gap: var(--
 .btn.glassbtn { background: rgba(255,255,255,.16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); backdrop-filter: blur(12px); }
 @media (max-width: 980px) { .slider.feat { grid-template-columns: 1fr; } .flist { max-height: none; } .fstage { order: 3; } .fcta { order: 4; } }
 @media (prefers-reduced-motion: reduce) { .fmedia > * { animation: none; } }
+/* no description in the list; the picture fills the card down to the bottom of the list */
+.flist button[aria-selected="true"] .d { display: none; }
+.slider.feat { align-items: stretch; }
+.slider.feat .fcta { align-self: auto; }
+.fstage { display: flex; flex-direction: column; }
+.fmedia { flex: 1; aspect-ratio: auto; min-height: 320px; }
+@media (max-width: 980px) { .fmedia { flex: none; aspect-ratio: 4 / 3; min-height: 0; } }
+.slider.feat .fstage { align-self: end; }
+@media (max-width: 980px) { .slider.feat .fstage { align-self: auto; } }
