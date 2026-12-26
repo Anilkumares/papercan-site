@@ -26,6 +26,18 @@
     });
     let cur = -1, t0 = performance.now(), held = false, seen = false, heldAt = 0;
     const msOf = () => +src[cur].dataset.ms || MS;
+    // each feature has a still picture and a GIF recorded in the app. A GIF is fetched when its turn is near and always starts from its first frame
+    const gifs = new Map(), light = still || navigator.connection?.saveData;
+    const gif = (s) => { const u = s.querySelector(".img img")?.dataset.gif; if (!u || light) return null; if (!gifs.has(u)) gifs.set(u, fetch(u).then((r) => (r.ok ? r.blob() : Promise.reject())).catch(() => { gifs.delete(u); return null; })); return gifs.get(u); };
+    let shown = null;
+    function play(i) {
+      if (shown) { URL.revokeObjectURL(shown); shown = null; }
+      gif(src[i])?.then((b) => {
+        if (!b || cur !== i) return;
+        const m = media.querySelector("img"), g = m.cloneNode(); shown = g.src = URL.createObjectURL(b); g.style.animation = "none";
+        g.onload = () => { if (cur !== i) return; m.replaceWith(g); t0 = performance.now(); if (held) heldAt = t0; gif(src[(i + 1) % N]); };
+      });
+    }
     function go(i) {
       i = (i + N) % N;
       const s = src[i], h = s.querySelector("h3");
@@ -37,7 +49,7 @@
       if (m.tagName === "VIDEO") { m.muted = true; if (!still) m.play().catch(() => {}); }
       items.forEach((b, k) => b.setAttribute("aria-selected", k === i));
       { const li = items[i].parentElement; if (li.offsetTop < list.scrollTop || li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTo({ top: li.offsetTop - 8, behavior: still ? "auto" : "smooth" }); }
-      cur = i; t0 = performance.now();
+      cur = i; t0 = performance.now(); if (seen) play(i);
     }
     root.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowUp" || e.key === "ArrowLeft") go(cur - 1); });
     for (const el of [root.querySelector(".fstage"), list]) {
@@ -50,7 +62,7 @@
     go(0);
     const barOf = (k) => items[cur].querySelector(".bar i").style.setProperty("--k", Math.min(1, Math.max(0, k)).toFixed(3));
     if (!still) {
-      new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen) t0 = performance.now(); }, { threshold: 0.3 }).observe(root);
+      new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen) { t0 = performance.now(); play(cur); } }, { threshold: 0.3 }).observe(root);
       (function tick(now) {
         const k = held || !seen ? (held ? (heldAt - t0) / msOf() : 0) : (now - t0) / msOf();
         barOf(k);
