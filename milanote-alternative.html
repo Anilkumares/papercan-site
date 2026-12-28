@@ -26,16 +26,19 @@
 <header class="nav">
   <a class="brand" href="./"><span class="mark"><img src="assets/app-icon.png" alt="" width="64" height="64" /></span>Papercan</a>
   <nav class="links" aria-label="Sections">
-    <a href="#compare">Compare</a><a href="#choose">Which to choose</a><a href="#move">Moving over</a><a href="#faq">FAQ</a><a href="try/" target="_blank" rel="noopener">Try it</a>
+    <a href="#features">Features</a><a href="try/" target="_blank" rel="noopener">Try it</a><a href="./#privacy">Privacy</a><a href="./#pricing">Pricing</a><a href="#faq">FAQ</a>
   </nav>
   <a class="btn dark" href="https://apps.microsoft.com/detail/9N20RC7FZPMD" target="_blank" rel="noopener">Get it free</a>
 </header>
 
 <main id="top">
 
-<section class="card hero vs-hero">
+<section class="card hero">
   <span class="label"><i></i>Papercan and Milanote, compared</span>
-  <h1>A free Milanote alternative for Windows</h1>
+  <h1 class="inline-head">
+    <span>A free Milanote <b class="pic"><img src="assets/img/art-horizon.png" alt="" /></b></span>
+    <span>alternative <b class="pic logo"><img src="assets/app-icon.png" alt="" width="64" height="64" /></b> for Windows</span>
+  </h1>
   <p class="lead">Papercan gives you the same kind of boards for notes, links, images and to-dos. There’s no limit on cards and no account, and your boards are saved on your own PC.</p>
   <div class="actions">
     <a class="btn light" href="try/" target="_blank" rel="noopener">Try it in your browser</a>
@@ -90,20 +93,50 @@
   </div>
 </section>
 
-<section class="card vs-rows">
-  <article class="reveal">
-    <div><h2>Boards inside boards</h2><p>Give each project a board, then open smaller boards inside it. The path at the top always leads you back Home.</p></div>
-    <img src="assets/img/feat-boards.jpg" width="1400" height="1182" loading="lazy" alt="Papercan on Windows showing a Home board with project boards on it" />
-  </article>
-  <article class="reveal">
-    <div><h2>Paste a link, get a card</h2><p>Papercan fetches the picture and title, then keeps the preview on your PC. Images, PDFs and other files go on the board the same way.</p></div>
-    <picture><source srcset="assets/img/feat-link.jpg" media="(prefers-reduced-motion: reduce)" /><img src="assets/img/feat-link.gif" width="1400" height="1182" loading="lazy" alt="A pasted link turning into a card with a picture, title and text" /></picture>
-  </article>
-  <article class="reveal">
-    <div><h2>Share a board with a link</h2><p>People open it in any browser and edit with you, live. You let each person in, and the board itself stays on your PC.</p></div>
-    <picture><source srcset="assets/img/feat-collab.jpg" media="(prefers-reduced-motion: reduce)" /><img src="assets/img/feat-collab.gif" width="1400" height="1182" loading="lazy" alt="Three people editing one shared Papercan board" /></picture>
-  </article>
+<div class="scrolly" id="features">
+<section class="slider feat told" aria-roledescription="carousel" aria-label="Features">
+  <div class="slider-head">
+    <span class="label glass"><i></i>What you can do</span>
+    <h2>The boards you know, on your PC.</h2>
+    <p>Notes, links, images, to-dos and files, side by side.</p>
+    <ol class="flist" role="tablist"></ol>
+  </div>
+  <div class="fstage" aria-live="polite"><h3 class="ftitle"></h3><div class="fmedia"></div></div>
+  <div class="fcta">
+    <a class="btn white" href="try/" target="_blank" rel="noopener">Try Papercan <span aria-hidden="true">→</span></a>
+    <a class="btn glassbtn" href="https://apps.microsoft.com/detail/9N20RC7FZPMD" target="_blank" rel="noopener">Get it free on Microsoft Store</a>
+  </div>
+  <div class="stack" hidden>
+    <div class="slides">
+      <article class="slide" data-icon="Boards inside" data-ms="11040">
+        <h3>Boards inside boards,<span>a place for every project</span></h3>
+        <div class="img"><img src="assets/img/feat-boards.jpg" data-gif="assets/img/feat-boards.gif" alt="Opening a board inside a board in Papercan, then going back Home" loading="lazy" /></div>
+        <p>Give each project a board, then open smaller boards inside it. The path at the top always leads you back Home.</p>
+      </article>
+      <article class="slide" data-icon="Paste a link" data-ms="8320">
+        <h3>Paste a link,<span>get a card</span></h3>
+        <div class="img"><img src="assets/img/feat-link.jpg" data-gif="assets/img/feat-link.gif" alt="A pasted link turning into a card with a picture, title and text" loading="lazy" /></div>
+        <p>Papercan fetches the picture and title, then keeps the preview on your PC. Images, PDFs and other files go on the board the same way.</p>
+      </article>
+      <article class="slide" data-icon="To-dos sit" data-ms="10840">
+        <h3>Keep to-dos<span>beside your ideas</span></h3>
+        <div class="img"><img src="assets/img/feat-todos.jpg" data-gif="assets/img/feat-todos.gif" alt="To-dos being ticked and a new one added on a Papercan board" loading="lazy" /></div>
+        <p>Put checklists, notes and sticky notes right next to the pictures and links they belong to.</p>
+      </article>
+      <article class="slide" data-icon="Smart Arrange" data-ms="9920">
+        <h3>Tidy a board<span>in one click</span></h3>
+        <div class="img"><img src="assets/img/feat-arrange.jpg" data-gif="assets/img/feat-arrange.gif" alt="Smart Arrange tidying a messy board in one click" loading="lazy" /></div>
+        <p>Switch to Masonry or Grid for order. Freeform puts every card back where you left it.</p>
+      </article>
+      <article class="slide" data-icon="Work together" data-ms="18320">
+        <h3>Share a board<span>with a link</span></h3>
+        <div class="img"><img src="assets/img/feat-collab.jpg" data-gif="assets/img/feat-collab.gif" alt="Three people editing one shared Papercan board" loading="lazy" /></div>
+        <p>People open it in any browser and edit with you, live. You let each person in, and the board itself stays on your PC.</p>
+      </article>
+    </div>
+  </div>
 </section>
+</div>
 
 <section class="steps" id="move">
   <div class="steps-head">
@@ -136,7 +169,10 @@
 </section>
 
 <section class="cta">
-  <h2>Try it with one board</h2>
+  <h2 class="inline-head">
+    <span>Try it with <b class="pic"><img src="assets/img/art-waves.png" alt="" loading="lazy" /></b></span>
+    <span>one board <b class="pic logo"><img src="assets/app-icon.png" alt="" width="64" height="64" /></b> today</span>
+  </h2>
   <p>Free on the Microsoft Store for Windows. No account.</p>
   <a class="btn white" href="https://apps.microsoft.com/detail/9N20RC7FZPMD" target="_blank" rel="noopener">Get it free on Microsoft Store</a>
 </section>

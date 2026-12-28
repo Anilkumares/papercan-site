@@ -371,7 +371,6 @@ main { padding: 0 var(--gap); display: flex; flex-direction: column; gap: var(--
 .fmedia { flex: none; min-height: 0; aspect-ratio: 1400 / 1181; }
 
 /* comparison pages */
-.vs-hero h1 { max-width: 15ch; text-wrap: balance; }
 .vs-wrap { margin-top: 48px; overflow-x: auto; }
 .vs { width: 100%; border-collapse: collapse; font-size: 16px; }
 .vs th, .vs td { text-align: left; vertical-align: top; padding: 18px 20px; border-bottom: 1px solid var(--line); width: 38%; }
@@ -383,15 +382,39 @@ main { padding: 0 var(--gap); display: flex; flex-direction: column; gap: var(--
 .vs thead th:nth-child(2) { background: var(--subtle); border-radius: 18px 18px 0 0; }
 .vs-note { margin-top: 20px; font-size: 14px; }
 .vs-note a { color: var(--accent-text); text-decoration: underline; }
-.vs-rows { display: grid; gap: clamp(56px, 7vw, 96px); }
-.vs-rows article { display: grid; grid-template-columns: 1fr minmax(0, 1.4fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
-.vs-rows h2 { font-size: clamp(28px, 3.3vw, 44px); }
-.vs-rows p { margin-top: 16px; font-size: 17px; max-width: 420px; }
-.vs-rows img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 20px 50px rgba(26,13,64,.12); }
 @media (max-width: 760px) {
-  .vs-rows article { grid-template-columns: 1fr; }
   .vs { font-size: 14px; }
   .vs th, .vs td { padding: 14px 10px; }
   .vs thead th { font-size: 16px; }
 }
 .qs details p a { color: var(--accent-text); text-decoration: underline; }
+/* search pages: a short feature list, all of it in view, with the chosen feature's text */
+.told .flist { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+.told .flist button[aria-selected="true"] .d { display: block; }
+/* the card stays put while the page scrolls through its features (site.js adds .pin when it fits the window).
+   It is as tall as its content, with the same space above and below, and sits in the middle of the window */
+.told.slider.feat { min-height: 0; align-content: start; padding-block: clamp(40px, 5vw, 72px); }
+.scrolly { scroll-margin-top: 72px; }
+.scrolly.pin { height: calc(var(--h) + var(--n, 5) * 55vh); }
+.scrolly.pin .slider.feat { position: sticky; top: var(--top, 72px); padding-block: clamp(20px, 5vh, 72px); gap: clamp(14px, 3vh, 40px) 64px; }
+.scrolly.pin .slider-head h2 { margin-top: clamp(12px, 2.4vh, 32px); font-size: clamp(30px, min(4.6vw, 6vh), 60px); }
+.scrolly.pin .slider-head > p { margin-top: clamp(8px, 1.6vh, 18px); }
+.scrolly.pin .flist { margin-top: clamp(10px, 2.4vh, 32px); gap: clamp(0px, .4vh, 4px); }
+.scrolly.pin .flist button { padding-block: clamp(4px, 1vh, 12px); }
+.scrolly.pin .fmedia { width: min(100%, calc((100vh - 250px) * 1400 / 1181)); margin-inline: auto; }
+.scrolly.pin .slider.feat { grid-template-rows: 1fr auto; align-content: stretch; }
+.scrolly.pin .fmedia { width: min(100%, calc((100vh - 270px) * 1400 / 1181)); }
+/* shorter windows: smaller icons and lines, so the whole card still fits */
+@media (max-height: 880px) {
+  .scrolly.pin .flist .ico { width: 20px; height: 20px; padding: 6px; }
+  .scrolly.pin .flist .t { font-size: 17px; }
+  .scrolly.pin .flist .d { margin: 4px 0 0 46px; font-size: 14px; }
+  .scrolly.pin .flist .bar { margin: 8px 0 0 46px; }
+}
+@media (max-height: 720px) {
+  .scrolly.pin .slider-head > p { display: none; }
+  .scrolly.pin .flist .ico { width: 18px; height: 18px; padding: 5px; }
+  .scrolly.pin .flist .t { font-size: 16px; }
+  .scrolly.pin .flist .d, .scrolly.pin .flist .bar { margin-left: 42px; }
+  .scrolly.pin .slider.feat { padding-block: 24px; }
+}

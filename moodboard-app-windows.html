@@ -26,16 +26,19 @@
 <header class="nav">
   <a class="brand" href="./"><span class="mark"><img src="assets/app-icon.png" alt="" width="64" height="64" /></span>Papercan</a>
   <nav class="links" aria-label="Sections">
-    <a href="#features">What you can do</a><a href="#how">How to make one</a><a href="#fit">Is it for you?</a><a href="#faq">FAQ</a><a href="try/" target="_blank" rel="noopener">Try it</a>
+    <a href="#features">Features</a><a href="try/" target="_blank" rel="noopener">Try it</a><a href="#privacy">Privacy</a><a href="./#pricing">Pricing</a><a href="#faq">FAQ</a>
   </nav>
   <a class="btn dark" href="https://apps.microsoft.com/detail/9N20RC7FZPMD" target="_blank" rel="noopener">Get it free</a>
 </header>
 
 <main id="top">
 
-<section class="card hero vs-hero">
+<section class="card hero">
   <span class="label"><i></i>Moodboards on your PC</span>
-  <h1>A free moodboard app for Windows</h1>
+  <h1 class="inline-head">
+    <span>A free moodboard <b class="pic"><img src="assets/img/art-dune.png" alt="" /></b></span>
+    <span>app <b class="pic logo"><img src="assets/app-icon.png" alt="" width="64" height="64" /></b> for Windows</span>
+  </h1>
   <p class="lead">Put images, links and notes on one big canvas and see what fits together. Papercan works offline, needs no account and keeps your boards on your PC.</p>
   <div class="actions">
     <a class="btn light" href="try/" target="_blank" rel="noopener">Try it in your browser</a>
@@ -47,27 +50,63 @@
   <video data-src="assets/features.mp4" poster="assets/features.jpg" muted loop playsinline preload="none" width="1920" height="1020" aria-label="Papercan in use on Windows: boards inside boards, link previews, stamps, Smart Arrange and people working live"></video>
 </section>
 
-<section class="card vs-rows" id="features">
-  <article class="reveal">
-    <div><h2>Tidy a messy board in one click</h2><p>Scatter pictures freely while you explore. Then switch to Masonry or Grid for a neat layout. Freeform puts every card back where you left it.</p></div>
-    <picture><source srcset="assets/img/feat-arrange.jpg" media="(prefers-reduced-motion: reduce)" /><img src="assets/img/feat-arrange.gif" width="1400" height="1182" loading="lazy" alt="A moodboard of pictures and sticky notes in Papercan, tidied in one click" /></picture>
-  </article>
-  <article class="reveal">
-    <div><h2>Collect first, sort later</h2><p>Drop loose pictures and ideas into the Unsorted panel. When you know where they belong, drag them onto a board.</p></div>
-    <picture><source srcset="assets/img/feat-unsorted.jpg" media="(prefers-reduced-motion: reduce)" /><img src="assets/img/feat-unsorted.gif" width="1400" height="1182" loading="lazy" alt="A picture and an idea dragged from the Unsorted panel onto a board" /></picture>
-  </article>
-  <article class="reveal">
-    <div><h2>Save links with their picture</h2><p>Paste a link to a product, an article or a portfolio. It becomes a card with its picture and title, so you remember why you saved it.</p></div>
-    <picture><source srcset="assets/img/feat-link.jpg" media="(prefers-reduced-motion: reduce)" /><img src="assets/img/feat-link.gif" width="1400" height="1182" loading="lazy" alt="A pasted link turning into a card with a picture, title and text" /></picture>
-  </article>
-  <article class="reveal">
-    <div><h2>Mark the ones you like</h2><p>Put a stamp or an emoji on your favorites. It’s a quick way to choose a direction, alone or with a client.</p></div>
-    <picture><source srcset="assets/img/feat-stamps.jpg" media="(prefers-reduced-motion: reduce)" /><img src="assets/img/feat-stamps.gif" width="1400" height="1182" loading="lazy" alt="Stamps going onto pictures on a Papercan board" /></picture>
-  </article>
-  <article class="reveal">
-    <div><h2>Choose together, live</h2><p>Share a board with a link. Up to 3 people can join in their browser, on Windows, Mac or a phone, while your PC is on. They need no account.</p></div>
-    <picture><source srcset="assets/img/feat-collab.jpg" media="(prefers-reduced-motion: reduce)" /><img src="assets/img/feat-collab.gif" width="1400" height="1182" loading="lazy" alt="Three people working on one shared Papercan board" /></picture>
-  </article>
+<div class="scrolly" id="features">
+<section class="slider feat told" aria-roledescription="carousel" aria-label="Features">
+  <div class="slider-head">
+    <span class="label glass"><i></i>What you can do</span>
+    <h2>Collect, arrange and choose.</h2>
+    <p>Everything a moodboard needs, on one canvas.</p>
+    <ol class="flist" role="tablist"></ol>
+  </div>
+  <div class="fstage" aria-live="polite"><h3 class="ftitle"></h3><div class="fmedia"></div></div>
+  <div class="fcta">
+    <a class="btn white" href="try/" target="_blank" rel="noopener">Try Papercan <span aria-hidden="true">→</span></a>
+    <a class="btn glassbtn" href="https://apps.microsoft.com/detail/9N20RC7FZPMD" target="_blank" rel="noopener">Get it free on Microsoft Store</a>
+  </div>
+  <div class="stack" hidden>
+    <div class="slides">
+      <article class="slide" data-icon="Smart Arrange" data-ms="9920">
+        <h3>Tidy a messy board<span>in one click</span></h3>
+        <div class="img"><img src="assets/img/feat-arrange.jpg" data-gif="assets/img/feat-arrange.gif" alt="A moodboard of pictures and sticky notes in Papercan, tidied in one click" loading="lazy" /></div>
+        <p>Scatter pictures while you explore, then switch to Masonry or Grid. Freeform puts every card back where you left it.</p>
+      </article>
+      <article class="slide" data-icon="Unsorted" data-ms="11440">
+        <h3>Collect first,<span>sort later</span></h3>
+        <div class="img"><img src="assets/img/feat-unsorted.jpg" data-gif="assets/img/feat-unsorted.gif" alt="A picture and an idea dragged from the Unsorted panel onto a board" loading="lazy" /></div>
+        <p>Drop loose pictures and ideas into the Unsorted panel. Drag them onto a board when you know where they belong.</p>
+      </article>
+      <article class="slide" data-icon="Paste a link" data-ms="8320">
+        <h3>Save links<span>with their picture</span></h3>
+        <div class="img"><img src="assets/img/feat-link.jpg" data-gif="assets/img/feat-link.gif" alt="A pasted link turning into a card with a picture, title and text" loading="lazy" /></div>
+        <p>Paste a link to a product, an article or a portfolio. It becomes a card with its picture and title.</p>
+      </article>
+      <article class="slide" data-icon="Stamp it" data-ms="13080">
+        <h3>Mark the ones<span>you like</span></h3>
+        <div class="img"><img src="assets/img/feat-stamps.jpg" data-gif="assets/img/feat-stamps.gif" alt="Stamps going onto pictures on a Papercan board" loading="lazy" /></div>
+        <p>Put a stamp or an emoji on your favorites. It’s a quick way to choose a direction, alone or with a client.</p>
+      </article>
+      <article class="slide" data-icon="Work together" data-ms="18320">
+        <h3>Choose together,<span>live</span></h3>
+        <div class="img"><img src="assets/img/feat-collab.jpg" data-gif="assets/img/feat-collab.gif" alt="Three people working on one shared Papercan board" loading="lazy" /></div>
+        <p>Share a link and up to 3 people can join in their browser while your PC is on. They need no account.</p>
+      </article>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="pair">
+  <div class="card uses">
+    <span class="label"><i></i>Made for</span>
+    <h2>One look to agree on, before the work starts.</h2>
+    <div class="chips"><span>Brand identity</span><span>Interior design</span><span>Website design</span><span>Weddings</span><span>Fashion</span><span>Photo shoots</span><span>Film and video</span><span>Packaging</span><span>Illustration</span></div>
+  </div>
+  <div class="private" id="privacy">
+    <span class="label glass"><i></i>Data saved locally</span>
+    <h2>Your pictures stay on your PC.</h2>
+    <p>Client work and early ideas are often private. Papercan has no account and no cloud, so a board leaves your PC only when you share it or export it.</p>
+    <ul><li>Works offline</li><li>Saved on your disk</li><li>Backups are yours</li></ul>
+  </div>
 </section>
 
 <section class="steps" id="how">
@@ -120,7 +159,10 @@
 </section>
 
 <section class="cta">
-  <h2>Start your first moodboard</h2>
+  <h2 class="inline-head">
+    <span>Start your first <b class="pic"><img src="assets/img/art-bloom.png" alt="" loading="lazy" /></b></span>
+    <span>moodboard <b class="pic logo"><img src="assets/app-icon.png" alt="" width="64" height="64" /></b> today</span>
+  </h2>
   <p>Free on the Microsoft Store for Windows. No account.</p>
   <a class="btn white" href="https://apps.microsoft.com/detail/9N20RC7FZPMD" target="_blank" rel="noopener">Get it free on Microsoft Store</a>
 </section>

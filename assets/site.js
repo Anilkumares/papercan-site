@@ -18,10 +18,10 @@
       const h = s.querySelector("h3"), spans = h.querySelector("span");
       const li = document.createElement("li"), b = document.createElement("button");
       b.setAttribute("role", "tab");
-      b.innerHTML = '<span class="t"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconFor(h.textContent.trim()) + "</svg><span></span></span><span class=\"d\"></span><div class=\"bar\"><i></i></div>";
+      b.innerHTML = '<span class="t"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconFor(s.dataset.icon || h.textContent.trim()) + "</svg><span></span></span><span class=\"d\"></span><div class=\"bar\"><i></i></div>";
       b.querySelector(".t span:last-child").textContent = [...h.childNodes].map((n) => n.textContent.trim()).join(" ");
       b.querySelector(".d").textContent = s.querySelector("p").textContent;
-      b.addEventListener("click", () => go(i));
+      b.addEventListener("click", () => pick(i));
       li.appendChild(b); list.appendChild(li); return b;
     });
     let cur = -1, t0 = performance.now(), held = false, seen = false, heldAt = 0;
@@ -29,6 +29,18 @@
     // each feature has a still picture and a GIF recorded in the app. A GIF is fetched when its turn is near and always starts from its first frame
     const gifs = new Map(), light = still || navigator.connection?.saveData;
     const gif = (s) => { const u = s.querySelector(".img img")?.dataset.gif; if (!u || light) return null; if (!gifs.has(u)) gifs.set(u, fetch(u).then((r) => (r.ok ? r.blob() : Promise.reject())).catch(() => { gifs.delete(u); return null; })); return gifs.get(u); };
+    // on the search pages the card stays in place while the page scrolls, and scrolling moves through the features.
+    // Only where the whole card fits in the window; elsewhere it works like the landing page
+    const track = root.closest(".scrolly");
+    let pinned = false;
+    const NAV = 72; let TOP = NAV;
+    const room = () => track.offsetHeight - root.offsetHeight;
+    const along = () => Math.min(0.9999, Math.max(0, (TOP - track.getBoundingClientRect().top) / room()));
+    function pick(i) {
+      i = (i + N) % N;
+      if (!pinned) return go(i);
+      scrollTo({ top: scrollY + track.getBoundingClientRect().top - TOP + (room() * (i + 0.08)) / N, behavior: still ? "auto" : "smooth" });
+    }
     let shown = null;
     function play(i) {
       if (shown) { URL.revokeObjectURL(shown); shown = null; }
@@ -51,19 +63,36 @@
       { const li = items[i].parentElement; if (li.offsetTop < list.scrollTop || li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTo({ top: li.offsetTop - 8, behavior: still ? "auto" : "smooth" }); }
       cur = i; t0 = performance.now(); if (seen) play(i);
     }
-    root.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowUp" || e.key === "ArrowLeft") go(cur - 1); });
+    root.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowRight") pick(cur + 1); if (e.key === "ArrowUp" || e.key === "ArrowLeft") pick(cur - 1); });
     for (const el of [root.querySelector(".fstage"), list]) {
       el.addEventListener("pointerenter", () => { if (!held) { held = true; heldAt = performance.now(); } });
       el.addEventListener("pointerleave", () => { if (held) { held = false; t0 += performance.now() - heldAt; } });
     }
     // all 12 are in the list; it opens showing the first six and half of the seventh, and scrolls for the rest
-    const peek = () => { const li = list.children[Math.min(FIRST, list.children.length - 1)]; if (li) list.style.maxHeight = Math.round(li.offsetTop + li.offsetHeight * 0.55) + "px"; };
+    const peek = () => { if (N <= FIRST) return; const li = list.children[Math.min(FIRST, list.children.length - 1)]; if (li) list.style.maxHeight = Math.round(li.offsetTop + li.offsetHeight * 0.55) + "px"; };
     new ResizeObserver(peek).observe(list.parentElement); addEventListener("resize", peek); peek();
     go(0);
     const barOf = (k) => items[cur].querySelector(".bar i").style.setProperty("--k", Math.min(1, Math.max(0, k)).toFixed(3));
+    if (track) {
+      const follow = () => { if (!pinned) return; const x = along() * N, i = Math.floor(x); if (i !== cur) go(i); barOf(x - i); };
+      const fit = () => {
+        root.style.minHeight = "0"; track.classList.add("pin"); track.style.setProperty("--n", N);
+        // the tallest the card gets: each feature's text can take a different number of lines
+        const was = items.map((b) => b.getAttribute("aria-selected"));
+        let h = 0;
+        for (const on of items) { items.forEach((b) => b.setAttribute("aria-selected", b === on)); h = Math.max(h, root.offsetHeight); }
+        items.forEach((b, k) => b.setAttribute("aria-selected", was[k]));
+        pinned = innerWidth > 980 && h <= innerHeight - NAV;
+        TOP = NAV + Math.max(0, Math.floor((innerHeight - NAV - h) / 2));
+        track.style.setProperty("--top", TOP + "px"); track.style.setProperty("--h", h + "px"); root.style.minHeight = pinned ? h + "px" : "";
+        track.classList.toggle("pin", pinned); follow();
+      };
+      addEventListener("scroll", follow, { passive: true }); addEventListener("resize", fit); document.fonts?.ready.then(fit); fit();
+    }
     if (!still) {
       new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen) { t0 = performance.now(); play(cur); } }, { threshold: 0.3 }).observe(root);
       (function tick(now) {
+        if (pinned) { t0 = now; if (held) heldAt = now; requestAnimationFrame(tick); return; }
         const k = held || !seen ? (held ? (heldAt - t0) / msOf() : 0) : (now - t0) / msOf();
         barOf(k);
         if (seen && !held && k >= 1) go(cur + 1);
