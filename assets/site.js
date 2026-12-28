@@ -72,6 +72,13 @@
     } else barOf(1);
   }
 
+  // The top video is large, so it's fetched only once the page itself has loaded; its poster shows until then
+  const top = document.querySelector(".product video[data-src]");
+  if (top) {
+    const start = () => { top.src = top.dataset.src; top.play().catch(() => {}); };
+    if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
+  }
+
   // Film: the play button starts the trailer with controls
   for (const film of document.querySelectorAll(".film")) {
     const v = film.querySelector("video");
