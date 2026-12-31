@@ -16,7 +16,7 @@
     const iconFor = (t) => ICONS[Object.keys(ICONS).find((k) => t.startsWith(k))] || "";
     const items = src.map((s, i) => {
       const h = s.querySelector("h3"), spans = h.querySelector("span");
-      const li = document.createElement("li"), b = document.createElement("button");
+      const li = document.createElement("li"), b = document.createElement("button"); li.setAttribute("role", "presentation");
       b.setAttribute("role", "tab");
       b.innerHTML = '<span class="t"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconFor(s.dataset.icon || h.textContent.trim()) + "</svg><span></span></span><span class=\"d\"></span><div class=\"bar\"><i></i></div>";
       b.querySelector(".t span:last-child").textContent = [...h.childNodes].map((n) => n.textContent.trim()).join(" ");

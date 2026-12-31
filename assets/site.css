@@ -228,7 +228,7 @@ main { padding: 0 var(--gap); display: flex; flex-direction: column; gap: var(--
 .foot-brand p { color: rgba(255,255,255,.6); margin-top: 16px; font-size: 15px; }
 .foot-cols { display: flex; gap: 80px; flex-wrap: wrap; }
 .foot-cols div { display: grid; gap: 12px; align-content: start; }
-.foot h4 { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.5); }
+.foot h3 { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.5); }
 .foot-cols a { font-size: 15px; }
 .foot-cols a:hover { color: var(--violet-soft); }
 .foot-base { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); font-size: 14px; color: rgba(255,255,255,.5); }
