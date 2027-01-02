@@ -1,0 +1,1 @@
+import{i,u as n}from"./index-BQOHOWPI.js";import{listen as o}from"./event-B9Hj5mU0.js";import{askBrowser as e}from"./desktop-BGEjC5qq.js";const a=async()=>{const t=await i("opened_link");if(t?.startsWith("papercan://connect"))return e(t);t&&n.setState({link:t,dialog:!0,carryOn:!1})};async function l(){await o("open-link",()=>void a()),await a()}export{l as watchLinks};
